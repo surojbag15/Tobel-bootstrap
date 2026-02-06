@@ -7,7 +7,9 @@ body {
   overflow-x: hidden;
   margin: 0;
 }
-
+ul {
+  list-style-type: none;
+}
 ul,
 p {
   margin: 0;
@@ -53,6 +55,12 @@ p {
   font-family: var(--font-roboto);
   font-size: 16px;
   color: var(--white);
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+  background: var(--light-grey);
+  color: var(--black);
 }
 
 .secondary-btn {
@@ -62,6 +70,13 @@ p {
   font-size: 16px;
   color: var(--light-grey);
   border: 1px solid var(--light-grey);
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  background: var(--black) !important;
+  color: var(--white);
+  border: 1px solid var(--black);
 }
 /* ===== Header Section===== */
 header {
@@ -297,6 +312,28 @@ header {
   margin-bottom: 100px;
 }
 
+.product-card {
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.product-card .card-img {
+  overflow: hidden;
+}
+
+.product-card .card-img img {
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+.product-card:hover .card-img img {
+  transform: scale(1.1);
+}
+
 /* ========= Dedication Section =========== */
 
 .dedication-section {
@@ -362,6 +399,108 @@ header {
 }
 .progress-line-2::before {
   left: 90% !important;
+}
+
+/* ========= Footer Section =========== */
+
+.footer-section {
+  background: var(--black);
+  padding: 150px 0;
+}
+
+.footer-heading {
+  font-family: var(--font-belleza);
+  font-size: 24px;
+  margin-bottom: 36px;
+}
+
+.footer-section p {
+  margin: 34px 0;
+  font-size: 16px;
+}
+
+.footer-item:not(:last-child) {
+  margin-bottom: 14px;
+}
+
+.footer-social > .footer-link:not(:last-child) {
+  margin-right: 21px;
+}
+
+.footer-social > .footer-link {
+  font-family: var(--font-roboto);
+  font-size: 13px;
+  color: var(--white);
+  position: relative;
+  letter-spacing: 3.9px;
+}
+
+.footer-link {
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  color: var(--white);
+}
+
+.footer-social > .footer-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--white);
+  transition: all 0.3s ease;
+}
+
+.footer-social > .footer-link:hover::after {
+  width: 97%;
+}
+
+.footer-subscribe {
+  max-width: 280px;
+}
+
+.subscribe-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--white);
+  padding: 10px 0;
+  color: var(--white);
+  font-size: 16px;
+}
+
+.subscribe-input::placeholder {
+  color: var(--white);
+  opacity: 0.8;
+}
+
+.subscribe-input:focus {
+  outline: none;
+}
+
+.subscribe-info {
+  font-size: 14px;
+  font-style: italic;
+  opacity: 0.8;
+  margin: 18px 0 !important;
+}
+
+.subscribe-btn {
+  padding: 18px 57px;
+  background: transparent;
+  border: 1px solid var(--light-grey);
+  color: var(--light-grey);
+  letter-spacing: 3.9px;
+  font-family: var(--font-roboto);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subscribe-btn:hover {
+  background: var(--white);
+  color: var(--black);
 }
 
 @media screen and (max-width: 992px) {
@@ -475,6 +614,17 @@ header {
   .value-card {
     margin-bottom: 35px;
   }
+
+  .column-1,
+  .column-2,
+  .column-3,
+  .column-4 {
+    text-align: center;
+  }
+
+  .footer-section .col-md-12:last-child {
+    margin-top: 20px;
+  }
 }
 
 @media screen and (max-width: 767px) {
@@ -521,6 +671,10 @@ header {
   .thinking-content p {
     max-width: none;
   }
+
+  .footer-section .col-md-12:last-child {
+    margin-top: 20px;
+  }
 }
 
 @media screen and (max-width: 576px) {
@@ -530,7 +684,8 @@ header {
   .title-2 {
     font-size: 32px;
   }
-  p {
+  p,
+  .footer-section p {
     font-size: 14px;
   }
   .mid-banner-section {
@@ -542,7 +697,8 @@ header {
 
   .thinking-section,
   .products-section,
-  .value-section {
+  .value-section,
+  .footer-section {
     padding: 70px 0;
   }
 
